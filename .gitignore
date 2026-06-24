@@ -1,0 +1,15 @@
+# Dependency directories
+node_modules/
+
+# Build outputs and distributions
+dist/
+*.apk
+app-debug.apk
+
+# Large model weights / models
+*.gguf
+data/models/
+
+# Local environment files / Secrets
+.env
+.env*.local

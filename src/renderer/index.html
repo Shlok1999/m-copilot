@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maritime Copilot</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <span class="brand-icon">⚓</span>
+                <div class="brand-text">
+                    <h1>Maritime</h1>
+                    <h2>COPILOT</h2>
+                </div>
+            </div>
+
+            <!-- Connection status card -->
+            <div class="status-card" id="ollama-status-card">
+                <div class="status-indicator-container">
+                    <span class="status-dot pulsing" id="status-dot"></span>
+                    <span class="status-label" id="status-label">Checking connection...</span>
+                </div>
+                <div class="status-details" id="status-details">
+                    Checking local Ollama service
+                </div>
+            </div>
+
+            <!-- Manual info (Single Mode) -->
+            <div class="section-title">Active Document</div>
+            <div class="status-card" style="border-color: var(--accent-color); background: rgba(0, 141, 218, 0.05);">
+                <div class="status-indicator-container">
+                    <span class="status-icon">📖</span>
+                    <span class="status-label">Foundations of Economics</span>
+                </div>
+                <div class="status-details">
+                    Yanis Varoufakis
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="chat-area">
+            <!-- Header bar -->
+            <header class="chat-header">
+                <div class="chat-header-info">
+                    <h3 id="active-manual-title">Foundations of Economics</h3>
+                    <p id="active-manual-subtitle">Offline Copilot Mode (econ-vectors.json)</p>
+                </div>
+                <div class="header-actions">
+                    <span class="badge" id="offline-badge">Offline Mode</span>
+                </div>
+            </header>
+
+            <!-- Message view feed -->
+            <div class="message-feed" id="message-feed">
+                <!-- Welcome greeting -->
+                <div class="welcome-container" id="welcome-container">
+                    <div class="welcome-icon">🚢</div>
+                    <h2>Welcome to Maritime Copilot</h2>
+                    <p class="welcome-sub">Your offline AI assistant for the textbook "Foundations of Economics: A Beginner's Companion" by Yanis Varoufakis.</p>
+                    
+                    <div class="suggestions-wrapper">
+                        <h4>Suggested Queries</h4>
+                        <div class="suggestions-grid" id="suggestions-grid">
+                            <button class="suggestion-card" data-query="What is microeconomics?">
+                                <h5>What is microeconomics?</h5>
+                                <p>Learn economics foundation concepts.</p>
+                            </button>
+                            <button class="suggestion-card" data-query="What is the tragedy of the commons?">
+                                <h5>Tragedy of the Commons</h5>
+                                <p>Understanding resource distribution problems.</p>
+                            </button>
+                            <button class="suggestion-card" data-query="What does the book say about capitalism?">
+                                <h5>Capitalism & Markets</h5>
+                                <p>Critiques and concepts from Varoufakis.</p>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Typing loading indicator -->
+            <div class="typing-indicator-container hidden" id="typing-indicator">
+                <div class="typing-bubble">
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                </div>
+            </div>
+
+            <!-- Input area -->
+            <footer class="chat-footer">
+                <div class="input-container">
+                    <textarea id="chat-input" placeholder="Ask a question about Foundations of Economics..." rows="1"></textarea>
+                    <button class="btn-send" id="btn-send">
+                        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="22" y1="2" x2="11" y2="13"></line>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                        </svg>
+                    </button>
+                </div>
+            </footer>
+        </main>
+    </div>
+    <script src="renderer.js"></script>
+</body>
+</html>
